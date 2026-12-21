@@ -329,3 +329,55 @@ body {
     align-items: flex-start;
   }
 }
+
+/* Glowing Spotlight Cursor */
+.cursor-spotlight {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursor-spotlight {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 420px;
+    height: 420px;
+    pointer-events: none;
+    border-radius: 50%;
+    z-index: 9999;
+    opacity: 0;
+    background: radial-gradient(
+      circle,
+      rgba(56, 189, 248, 0.18) 0%,
+      rgba(52, 211, 153, 0.09) 35%,
+      transparent 70%
+    );
+    filter: blur(8px);
+    will-change: transform, opacity;
+    transition: opacity 0.25s ease, width 0.25s ease, height 0.25s ease;
+  }
+
+  [data-theme="light"] .cursor-spotlight {
+    background: radial-gradient(
+      circle,
+      rgba(2, 132, 199, 0.14) 0%,
+      rgba(5, 150, 105, 0.07) 35%,
+      transparent 70%
+    );
+  }
+
+  .cursor-spotlight.is-visible {
+    opacity: 1;
+  }
+
+  .cursor-spotlight.is-hover {
+    width: 500px;
+    height: 500px;
+  }
+
+  .cursor-spotlight.is-active {
+    width: 340px;
+    height: 340px;
+  }
+}
